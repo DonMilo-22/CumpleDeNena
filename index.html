@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El cumple de Nena</title>
+  <meta name="description" content="Cuenta regresiva para el cumple de Nena, 30 de diciembre.">
+  <meta name="theme-color" content="#2b0f3a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <h1 class="title" id="title">
+        <span class="title-line">El cumple</span>
+        <span class="title-line">de Nena</span>
+        <span class="title-line small">es en</span>
+      </h1>
+
+      <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Tiempo que falta para el cumple de Nena">
+        <div class="candy" style="--tilt:-6deg; --c:var(--bubblegum)">
+          <svg class="candy-heart" viewBox="0 0 120 108" aria-hidden="true"><path d="M60 104C28 82 4 62 4 34 4 16 18 4 34 4c11 0 20 6 26 15C66 10 75 4 86 4c16 0 30 12 30 30 0 28-24 48-56 70z"/></svg>
+          <span class="num" data-unit="d">00</span>
+          <span class="unit">días</span>
+        </div>
+        <div class="candy" style="--tilt:4deg; --c:var(--orchid)">
+          <svg class="candy-heart" viewBox="0 0 120 108" aria-hidden="true"><path d="M60 104C28 82 4 62 4 34 4 16 18 4 34 4c11 0 20 6 26 15C66 10 75 4 86 4c16 0 30 12 30 30 0 28-24 48-56 70z"/></svg>
+          <span class="num" data-unit="h">00</span>
+          <span class="unit">horas</span>
+        </div>
+        <div class="candy" style="--tilt:-3deg; --c:var(--lilac)">
+          <svg class="candy-heart" viewBox="0 0 120 108" aria-hidden="true"><path d="M60 104C28 82 4 62 4 34 4 16 18 4 34 4c11 0 20 6 26 15C66 10 75 4 86 4c16 0 30 12 30 30 0 28-24 48-56 70z"/></svg>
+          <span class="num" data-unit="m">00</span>
+          <span class="unit">minutos</span>
+        </div>
+        <div class="candy" style="--tilt:7deg; --c:var(--cherry)">
+          <svg class="candy-heart" viewBox="0 0 120 108" aria-hidden="true"><path d="M60 104C28 82 4 62 4 34 4 16 18 4 34 4c11 0 20 6 26 15C66 10 75 4 86 4c16 0 30 12 30 30 0 28-24 48-56 70z"/></svg>
+          <span class="num" data-unit="s">00</span>
+          <span class="unit">segundos</span>
+        </div>
+      </div>
+
+      <p class="date-note" id="dateNote">30 de diciembre, a la medianoche</p>
+
+      <a class="scroll-hint" href="#recuerdos">Mira nuestras fotos</a>
+    </section>
+
+    <section class="memories" id="recuerdos" aria-label="Fotos">
+      <div class="memories-pin">
+        <p class="chapter" id="chapter" aria-live="polite">Nosotros</p>
+        <div class="line-wrap">
+          <svg class="string" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 12 100 2" /></svg>
+          <ol class="track" id="track"></ol>
+        </div>
+        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="closing-text">Te amo, Nena.<br>Que este año te trate tan bonito como tú me tratas a mí.</p>
+      <svg class="closing-heart" viewBox="0 0 120 108" aria-hidden="true"><path d="M60 104C28 82 4 62 4 34 4 16 18 4 34 4c11 0 20 6 26 15C66 10 75 4 86 4c16 0 30 12 30 30 0 28-24 48-56 70z"/></svg>
+    </section>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="fotos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
