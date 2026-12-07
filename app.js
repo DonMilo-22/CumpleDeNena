@@ -43,7 +43,7 @@
     dateNote.textContent = "Hoy es tu día 💗";
     document.title = "¡Feliz cumple, Nena!";
     heartRain();
-    if (typeof updateVoyage === "function") updateVoyage();
+    setTimeout(updateVoyage, 0);
   }
 
   function tick() {
