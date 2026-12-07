@@ -1,27 +1,36 @@
 /*
-  AQUÍ VAN LAS FOTOS 💗
-
-  1. Copia las fotos a la carpeta "fotos/" (ej: fotos/playa.jpg).
-  2. Agrega una línea por foto en la lista de abajo:
-       { src: "fotos/playa.jpg", texto: "Nuestro primer viaje", grupo: "Nosotros" },
-  3. "grupo" decide en qué parte aparece: "Nosotros", "Ella", "Sus amigos", "Su familia"
-     (puedes inventar otros grupos, se muestran en el orden en que aparecen aquí).
-  4. Si "src" está vacío ("") se muestra un marco de ejemplo.
-
-  Consejo: usa fotos .jpg de menos de ~500 KB para que la página cargue rápido.
+  Fotos que suben con los globos. Para agregar más:
+  1. Copia la foto a la carpeta "fotos/" (mejor .jpg de menos de ~200 KB).
+  2. Agrega su ruta a esta lista.
 */
 window.FOTOS = [
-  { src: "", texto: "Nuestra primera cita", grupo: "Nosotros" },
-  { src: "", texto: "Ese viaje", grupo: "Nosotros" },
-  { src: "", texto: "Tú y yo, siempre", grupo: "Nosotros" },
-
-  { src: "", texto: "La más bonita", grupo: "Ella" },
-  { src: "", texto: "Esa sonrisa", grupo: "Ella" },
-  { src: "", texto: "Modo diva", grupo: "Ella" },
-
-  { src: "", texto: "Las de siempre", grupo: "Sus amigos" },
-  { src: "", texto: "Noche de risas", grupo: "Sus amigos" },
-
-  { src: "", texto: "Su gente favorita", grupo: "Su familia" },
-  { src: "", texto: "En casa", grupo: "Su familia" },
+  "fotos/01.jpg",
+  "fotos/02.jpg",
+  "fotos/03.jpg",
+  "fotos/04.jpg",
+  "fotos/05.jpg",
+  "fotos/06.jpg",
+  "fotos/07.jpg",
+  "fotos/08.jpg",
+  "fotos/09.jpg",
+  "fotos/10.jpg",
+  "fotos/11.jpg",
+  "fotos/12.jpg",
+  "fotos/13.jpg",
+  "fotos/14.jpg",
+  "fotos/15.jpg",
+  "fotos/16.jpg",
+  "fotos/17.jpg",
+  "fotos/18.jpg",
+  "fotos/19.jpg",
+  "fotos/20.jpg",
+  "fotos/21.jpg",
+  "fotos/22.jpg",
+  "fotos/23.jpg",
+  "fotos/24.jpg",
+  "fotos/25.jpg",
+  "fotos/26.jpg",
+  "fotos/27.jpg",
+  "fotos/28.jpg",
+  "fotos/29.jpg"
 ];

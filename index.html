@@ -14,6 +14,7 @@
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
 
   <main>
     <section class="hero" id="inicio">
@@ -46,25 +47,53 @@
         </div>
       </div>
 
-      <p class="date-note" id="dateNote">30 de diciembre, a la medianoche</p>
+      <p class="date-note" id="dateNote">29 de diciembre, a las 12:00 de la noche</p>
 
-      <a class="scroll-hint" href="#recuerdos">Mira nuestras fotos</a>
+      <a class="scroll-hint" href="#mensaje">Lee tu mensaje</a>
     </section>
 
-    <section class="memories" id="recuerdos" aria-label="Fotos">
-      <div class="memories-pin">
-        <p class="chapter" id="chapter" aria-live="polite">Nosotros</p>
-        <div class="line-wrap">
-          <svg class="string" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 12 100 2" /></svg>
-          <ol class="track" id="track"></ol>
-        </div>
-        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <section class="message" id="mensaje">
+      <div class="letter">
+        <p>El 30 de diciembre cumple años una persona súper especial en mi vida. Esa personita es mi novia Itzel, o más bien conocida como mi chiquilla.</p>
+        <p>La quiero demasiado y no hay palabras suficientes para expresar cuánto amor siento por ella.</p>
+        <p class="signature">Chiquilla, te quiero de aquí a la luna a pasito de tortuga.</p>
       </div>
-    </section>
 
-    <section class="closing">
-      <p class="closing-text">Te amo, Nena.<br>Que este año te trate tan bonito como tú me tratas a mí.</p>
-      <svg class="closing-heart" viewBox="0 0 120 108" aria-hidden="true"><path d="M60 104C28 82 4 62 4 34 4 16 18 4 34 4c11 0 20 6 26 15C66 10 75 4 86 4c16 0 30 12 30 30 0 28-24 48-56 70z"/></svg>
+      <div class="voyage" role="progressbar" aria-label="La tortuguita va de la Tierra a la Luna: llega el día de tu cumple" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="voyage">
+        <svg class="planet earth" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#5ab3f0"/>
+          <path d="M22 30c8-8 20-6 24 2s-4 12 2 18 4 14-6 16-14-6-18-14-10-14-2-22z" fill="#6fd69a"/>
+          <path d="M60 18c10 0 20 8 22 16s-6 6-10 12-10 4-12-4 0-10-4-14 0-10 4-10z" fill="#6fd69a"/>
+          <path d="M62 66c6-4 16-2 16 6s-10 12-16 8-6-10 0-14z" fill="#6fd69a"/>
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#2b0f3a" stroke-opacity=".25" stroke-width="3"/>
+          <ellipse cx="34" cy="26" rx="10" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 34 26)"/>
+        </svg>
+
+        <div class="path">
+          <div class="path-done" id="pathDone"></div>
+          <div class="turtle" id="turtle">
+            <svg viewBox="0 0 120 70" aria-hidden="true">
+              <g class="leg leg-back"><rect x="26" y="44" width="12" height="18" rx="6" fill="#7fd0a0"/></g>
+              <g class="leg leg-front"><rect x="70" y="44" width="12" height="18" rx="6" fill="#7fd0a0"/></g>
+              <path d="M14 46c-8 0-12 4-10 6s8 0 12-2z" fill="#7fd0a0"/>
+              <g class="head"><ellipse cx="100" cy="38" rx="15" ry="12" fill="#7fd0a0"/><circle cx="105" cy="34" r="3" fill="#2b0f3a"/><circle cx="106" cy="33" r="1" fill="#fff"/><path d="M104 42q4 3 8 0" stroke="#2b0f3a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="98" cy="41" r="3" fill="#ff6fb5" opacity=".6"/></g>
+              <path d="M16 50c0-26 18-40 40-40s40 14 40 40z" fill="#b45cf0"/>
+              <path d="M30 50c2-16 12-26 26-26s24 10 26 26M56 12v38M36 32h40" stroke="#cfa8ff" stroke-width="3" fill="none"/>
+              <path d="M12 50h88" stroke="#7a2bb0" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <svg class="planet moon" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#f3e9ff"/>
+          <circle cx="34" cy="36" r="9" fill="#d9c6f5"/>
+          <circle cx="62" cy="62" r="12" fill="#d9c6f5"/>
+          <circle cx="66" cy="28" r="5" fill="#d9c6f5"/>
+          <circle cx="30" cy="66" r="5" fill="#d9c6f5"/>
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#2b0f3a" stroke-opacity=".2" stroke-width="3"/>
+        </svg>
+      </div>
+      <p class="voyage-note" id="voyageNote">La tortuguita llega a la luna el día de tu cumple.</p>
     </section>
   </main>
 

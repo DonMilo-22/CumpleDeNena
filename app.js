@@ -43,6 +43,7 @@
     dateNote.textContent = "Hoy es tu día 💗";
     document.title = "¡Feliz cumple, Nena!";
     heartRain();
+    if (typeof updateVoyage === "function") updateVoyage();
   }
 
   function tick() {
@@ -84,83 +85,139 @@
     }, 220);
   }
 
-  // ---------- Tendedero de fotos ----------
-  const fotos = Array.isArray(window.FOTOS) ? window.FOTOS : [];
-  const track = document.getElementById("track");
-  const section = document.getElementById("recuerdos");
-  const chapter = document.getElementById("chapter");
-  const bar = document.getElementById("progressBar");
-  const heartSvg =
-    '<svg viewBox="0 0 120 108" aria-hidden="true"><path d="M60 104C28 82 4 62 4 34 4 16 18 4 34 4c11 0 20 6 26 15C66 10 75 4 86 4c16 0 30 12 30 30 0 28-24 48-56 70z"/></svg>';
+  // ---------- Tortuguita de la Tierra a la Luna ----------
+  // Sale el 1 de diciembre y llega a la Luna justo cuando termina la cuenta regresiva.
+  const voyageStart = new Date(year, BIRTH_MONTH, 1, 0, 0, 0);
+  const voyage = document.getElementById("voyage");
+  const turtle = document.getElementById("turtle");
+  const pathDone = document.getElementById("pathDone");
+  const voyageNote = document.getElementById("voyageNote");
 
-  let lastGroup = null;
-  fotos.forEach((f, i) => {
-    const li = document.createElement("li");
-    const fig = document.createElement("figure");
-    fig.className = "polaroid";
-    fig.style.setProperty("--r", ((i * 37) % 9) - 4 + "deg");
-    fig.dataset.group = f.grupo || "";
-    if (lastGroup !== null && f.grupo !== lastGroup) fig.classList.add("group-start");
-    lastGroup = f.grupo;
+  function updateVoyage() {
+    const now = new Date();
+    let p = (now - voyageStart) / (target - voyageStart);
+    p = Math.min(1, Math.max(0, p));
+    turtle.style.left = p * 100 + "%";
+    turtle.style.setProperty("--p", p);
+    pathDone.style.width = p * 100 + "%";
+    voyage.setAttribute("aria-valuenow", Math.round(p * 100));
+    if (p >= 1) voyageNote.textContent = "¡Llegó a la luna! Feliz cumple, chiquilla.";
+  }
+  updateVoyage();
+  setInterval(updateVoyage, 30000);
 
-    const frame = document.createElement("div");
-    frame.className = "frame";
-    if (f.src) {
-      const img = document.createElement("img");
-      img.src = f.src;
-      img.alt = f.texto || "Foto";
-      img.loading = "lazy";
-      img.decoding = "async";
-      frame.appendChild(img);
-    } else {
-      frame.innerHTML = `<div class="placeholder">${heartSvg}<span>Aquí va una foto</span></div>`;
+  // ---------- Fotos con globo de corazón ----------
+  const fotos = (Array.isArray(window.FOTOS) ? window.FOTOS : []).slice();
+  const layer = document.getElementById("floaters");
+  const balloonSvg =
+    '<svg class="balloon" viewBox="0 0 60 110" aria-hidden="true">' +
+    '<path d="M30 70c-15-11-27-21-27-35C3 25 10 18 19 18c5 0 9 3 11 7 2-4 6-7 11-7 9 0 16 7 16 17 0 14-12 24-27 35z" fill="#e8264b"/>' +
+    '<path d="M14 28c2-4 6-5 9-4" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<path d="M27 70h6l-3 5z" fill="#c21a3c"/>' +
+    '<path d="M30 75q-6 9 0 18t0 17" stroke="#f3e9ff" stroke-width="1.5" fill="none"/></svg>';
+
+  // Mezcla al azar (Fisher-Yates)
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
     }
-    fig.appendChild(frame);
-
-    const cap = document.createElement("figcaption");
-    cap.textContent = f.texto || "";
-    fig.appendChild(cap);
-
-    li.appendChild(fig);
-    track.appendChild(li);
-  });
-
-  const items = [...track.querySelectorAll(".polaroid")];
-  let maxShift = 0;
-
-  function layout() {
-    maxShift = Math.max(0, track.scrollWidth - window.innerWidth);
-    // 1px de scroll vertical = 1px de desplazamiento horizontal, más una pantalla
-    section.style.height = maxShift + window.innerHeight + "px";
-    update();
+    return arr;
   }
 
-  function update() {
-    const rect = section.getBoundingClientRect();
-    const range = section.offsetHeight - window.innerHeight;
-    const p = range > 0 ? Math.min(1, Math.max(0, -rect.top / range)) : 0;
-    track.style.transform = `translate3d(${-p * maxShift}px,0,0)`;
-    bar.style.width = p * 100 + "%";
+  // Cada vez que se abre la página empieza con una foto distinta a la de la última vez
+  let deck = shuffle(fotos.slice());
+  try {
+    const lastFirst = localStorage.getItem("nena-primera-foto");
+    if (deck.length > 1 && deck[0] === lastFirst) deck.push(deck.shift());
+    localStorage.setItem("nena-primera-foto", deck[0] || "");
+  } catch (e) { /* modo incógnito: no pasa nada */ }
 
-    // el grupo cuya foto está más cerca del centro de la pantalla da el título
-    const mid = window.innerWidth / 2;
-    let best = null;
-    let bestDist = Infinity;
-    for (const el of items) {
-      const r = el.getBoundingClientRect();
-      const d = Math.abs(r.left + r.width / 2 - mid);
-      if (d < bestDist) { bestDist = d; best = el; }
+  const recent = []; // últimas fotos mostradas
+  const onScreen = new Set();
+  const MIN_GAP = 5; // una foto solo se repite después de 5 diferentes
+
+  function nextPhoto() {
+    if (!fotos.length) return null;
+    for (let tries = 0; tries < fotos.length * 2; tries++) {
+      if (!deck.length) deck = shuffle(fotos.slice());
+      const candidate = deck.shift();
+      const blocked = onScreen.has(candidate) || recent.slice(-MIN_GAP).includes(candidate);
+      if (!blocked || fotos.length <= MIN_GAP) return candidate;
+      deck.push(candidate); // la regresa al final y prueba otra
     }
-    if (best && best.dataset.group && chapter.textContent !== best.dataset.group) {
-      chapter.textContent = best.dataset.group;
-    }
+    return deck.shift() || fotos[0];
   }
 
-  let raf = 0;
-  window.addEventListener("scroll", () => {
-    if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); });
-  }, { passive: true });
-  window.addEventListener("resize", layout);
-  window.addEventListener("load", layout);
-  layout();
+  // Precarga la siguiente para que nunca aparezca un marco vacío
+  function preload(src) { const i = new Image(); i.src = src; }
+
+  const lanesUsed = [];
+  function pickX(width) {
+    // divide la pantalla en carriles y evita repetir los 2 últimos usados
+    const vw = window.innerWidth;
+    const lanes = Math.max(2, Math.floor(vw / (width * 0.95)));
+    let lane;
+    let guard = 0;
+    do { lane = Math.floor(Math.random() * lanes); } while (lanesUsed.slice(-2).includes(lane) && guard++ < 20);
+    lanesUsed.push(lane);
+    const laneW = vw / lanes;
+    const jitter = (laneW - width) * Math.random();
+    return Math.max(-width * 0.15, Math.min(vw - width * 0.85, lane * laneW + jitter));
+  }
+
+  function floaterWidth() {
+    const vw = window.innerWidth;
+    if (vw < 600) return 105 + Math.random() * 30;   // celular
+    if (vw < 1100) return 140 + Math.random() * 40;  // tablet
+    return 160 + Math.random() * 50;                 // PC
+  }
+
+  function spawn(progress = 0) {
+    const src = nextPhoto();
+    if (!src) return;
+    recent.push(src);
+    if (recent.length > 50) recent.shift();
+    onScreen.add(src);
+
+    const w = floaterWidth();
+    const dur = 16 + Math.random() * 8; // entre 16 y 24 s para cruzar la pantalla
+    const el = document.createElement("div");
+    el.className = "floater";
+    el.style.setProperty("--w", w + "px");
+    el.style.setProperty("--dur", dur.toFixed(1) + "s");
+    el.style.setProperty("--delay", (-progress * dur).toFixed(1) + "s");
+    el.style.setProperty("--tilt", (Math.random() * 10 - 5).toFixed(1) + "deg");
+    el.style.setProperty("--sway", (2.5 + Math.random() * 2).toFixed(1) + "s");
+    el.style.left = pickX(w) + "px";
+    el.innerHTML = `<div class="sway">${balloonSvg}<figure class="photo"><div style="background-image:url('${src}')"></div></figure></div>`;
+    el.addEventListener("animationend", (e) => {
+      if (e.target !== el) return;
+      el.remove();
+      onScreen.delete(src);
+      if (layer.childElementCount < COUNT) spawn();
+    });
+    layer.appendChild(el);
+    if (deck[0]) preload(deck[0]);
+  }
+
+  // Cuántas fotos suben a la vez (siempre al menos 3 a la vista)
+  const COUNT = window.innerWidth < 600 ? 5 : window.innerWidth < 1100 ? 6 : 7;
+  if (fotos.length) {
+    // arrancan repartidas a distintas alturas para que desde el inicio ya haya varias en pantalla
+    const starts = shuffle([...Array(COUNT)].map((_, i) => (i + Math.random() * 0.6) / COUNT));
+    starts.forEach((p) => spawn(p));
+
+    // Vigilante: si en algún momento hay menos de 3 a la vista, suelta otra
+    // que ya entra asomándose desde abajo.
+    setInterval(() => {
+      const vh = window.innerHeight;
+      let visible = 0;
+      for (const el of layer.children) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > vh * 0.08 && r.top < vh * 0.92) visible++;
+      }
+      if (visible < 3 && layer.childElementCount < COUNT + 3) spawn(0.12);
+    }, 800);
+  }
 })();
